@@ -1,0 +1,40 @@
+products =[ "coffee" ,"tea" , "cappuccino" , "water" , "orange juice"]
+prices = [12 ,10 , 18 , 8 , 15]
+quantity =[50 ,30 , 20 , 40 , 25]
+total_price = 0
+remaining_quantity = 0
+products.append("zaezae ")
+prices.append(20)
+quantity.append(30)
+print("Welcome to the cafe!")
+print("Here are the available products:")
+print(products) 
+while True:
+    choice = input("what product you are looking for? ")
+    if choice in products:
+        index = products.index(choice)
+        print(f"the product: {choice} \n the price : {prices[index]} DH \n the quantity available : {quantity[index]}")
+        quantity_choice = int(input("how many do you want to buy? "))
+        if quantity_choice > quantity[index]:
+            print("sorry, we don't have enough quantity available.")
+            continue
+        total_price += quantity_choice*prices[index]
+        remaining_quantity = quantity[index] - quantity_choice
+        print(f"remaining quantity: {remaining_quantity}")
+    else:
+        print("sorry, we don't have that product.")
+    continue_choice = input("do you want to continue? (yes/no): ").lower()
+    if continue_choice == "yes":
+        continue
+    elif continue_choice == "no":
+
+        print("thank you for visiting our cafe!")
+        break
+
+print(f"the total price of your order is: {total_price} DH") 
+print("see you next time!")
+
+
+
+
+    
